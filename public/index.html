@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>YT Automation Office</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="login-card">
+    <div class="logo">▶</div>
+    <h1 id="loginBrand">YT Automation Office</h1>
+    <p>Password daalo (admin ya client)</p>
+    <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" />
+    <button class="btn primary">Login</button>
+    <div id="loginErr" class="err"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand"><span class="logo">▶</span><b id="brand">YT Automation Office</b></div>
+    <select id="clientSel" title="Channel / client"></select>
+    <label class="switch" title="Automation on/off"><input type="checkbox" id="enabledToggle" /><span></span><em id="enabledLbl">Paused</em></label>
+    <button class="btn primary" id="runNow">⚡ Run now</button>
+    <div class="grow"></div>
+    <div id="busy" class="busy hidden"><i></i><span></span></div>
+    <button class="btn ghost" id="logoutBtn" title="Logout">⎋</button>
+  </header>
+  <div class="pills" id="pills"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="office" class="active">🏢 Office</button>
+    <button data-tab="videos">🎬 Videos</button>
+    <button data-tab="memory">🧠 Memory</button>
+    <button data-tab="comments">💬 Comments</button>
+    <button data-tab="channel">⚙️ Channel</button>
+    <button data-tab="clients" class="admin-only">👥 Clients</button>
+    <button data-tab="settings" class="admin-only">🔑 Settings</button>
+    <button data-tab="help">❓ Setup</button>
+  </nav>
+
+  <main>
+    <!-- OFFICE -->
+    <section id="tab-office" class="tab active">
+      <div class="stats" id="stats"></div>
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board">
+          <svg id="edges" class="edges"></svg>
+          <div class="lane" style="left:20px;top:20px;width:1460px;height:250px"><span>RESEARCH &amp; WRITE</span></div>
+          <div class="lane" style="left:20px;top:290px;width:1460px;height:200px"><span>MAKE THE VIDEO</span></div>
+          <div class="lane" style="left:20px;top:510px;width:1460px;height:250px"><span>POST &amp; LEARN</span></div>
+        </div>
+      </div>
+      <div class="agent-list" id="agentList"></div>
+      <div class="term" id="term"><div class="term-head"><b>Live activity</b><span id="slotInfo"></span></div><div id="logs"></div></div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="tab-videos" class="tab">
+      <div class="toolbar"><select id="vidFilter"><option value="">All</option><option value="waiting_approval">Waiting approval</option><option value="posted">Posted</option><option value="ready_manual">Upload by hand</option><option value="skipped">Skipped</option><option value="failed">Failed</option></select><span class="muted" id="vidCount"></span></div>
+      <div class="grid" id="videoGrid"></div>
+    </section>
+
+    <!-- MEMORY -->
+    <section id="tab-memory" class="tab">
+      <div class="cols">
+        <div class="card"><h3>🔥 Outliers (today's research)</h3><div id="memOutliers" class="list"></div></div>
+        <div class="card"><h3>🪝 Hook bank <small id="hookCount"></small></h3><div id="memHooks" class="list"></div></div>
+        <div class="card"><h3>🗺️ Content map</h3><div id="memMap" class="list"></div></div>
+        <div class="card"><h3>📚 Lessons (from flops)</h3><div id="memLessons" class="list"></div></div>
+      </div>
+    </section>
+
+    <!-- COMMENTS -->
+    <section id="tab-comments" class="tab">
+      <div class="toolbar"><button class="btn" id="runReplies">💬 Check comments now</button><button class="btn" id="runAnalytics">📈 Run analytics now</button></div>
+      <div id="replyList" class="list"></div>
+    </section>
+
+    <!-- CHANNEL -->
+    <section id="tab-channel" class="tab"><form id="channelForm" class="form"></form></section>
+
+    <!-- CLIENTS -->
+    <section id="tab-clients" class="tab">
+      <div class="toolbar"><button class="btn primary" id="addClient">＋ Add client / channel</button></div>
+      <div class="grid" id="clientGrid"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab"><form id="settingsForm" class="form"></form></section>
+
+    <!-- HELP -->
+    <section id="tab-help" class="tab"><div class="card help" id="help"></div></section>
+  </main>
+</div>
+
+<div id="drawer" class="drawer"><div class="drawer-head"><b id="drawerTitle"></b><button class="btn ghost" id="drawerClose">✕</button></div><div id="drawerBody"></div></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
